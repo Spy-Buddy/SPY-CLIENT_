@@ -5,7 +5,7 @@ import { useApp } from "../lib/store";
 const TABS = ["General", "Account", "Minecraft", "Performance"] as const;
 
 export default function SettingsPage() {
-  const { settings, update, toast, account, setAccount } = useApp();
+  const { settings, update, toast, setAccount } = useApp();
   const [profiles, setProfiles] = useState<{id:string;name:string;skin?:string;cape?:string}[]>(() => { try { return JSON.parse(localStorage.getItem("spy-offline-profiles") || "[]"); } catch { return []; } });
   const [newName, setNewName] = useState("");
   const [tab, setTab] = useState<(typeof TABS)[number]>("General");
