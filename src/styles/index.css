@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: #080808; color: #e8e8ea; font-family: Inter, "Segoe UI", system-ui, sans-serif; overflow: hidden; user-select: none; }
+input, textarea { user-select: text; }
+
+/* Static web pattern: one tiled SVG, zero runtime cost. */
+.web-bg {
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(230,36,41,.14), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E62429' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M0 0L120 120M120 0L0 120M60 0V120M0 60H120'/%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Ccircle cx='60' cy='60' r='40'/%3E%3Ccircle cx='60' cy='60' r='60'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Single cheap animation (opacity only, GPU composited). Disabled via settings or reduced-motion. */
+.web-pulse::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 85% 100%, rgba(230,36,41,.16), transparent 50%);
+  animation: pulse 6s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+.no-anim *, .no-anim *::before, .no-anim *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .web-pulse::after { animation: none; } }
+
+.glass { background: rgba(18,18,20,.72); border: 1px solid rgba(230,36,41,.28); backdrop-filter: blur(6px); }
+.hud-corner { position: relative; }
+.hud-corner::before, .hud-corner::after { content: ""; position: absolute; width: 10px; height: 10px; border-color: #E62429; border-style: solid; }
+.hud-corner::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hud-corner::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.btn { @apply px-4 py-2 text-sm font-semibold tracking-wide border border-spider/50 bg-spider/10 text-white transition-colors hover:bg-spider/25 hover:border-spider disabled:opacity-40 disabled:cursor-not-allowed; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.btn-solid { @apply bg-spider border-spider hover:bg-spider-glow; }
+.field { @apply w-full bg-black/60 border border-white/10 px-3 py-2 text-sm text-white outline-none focus:border-spider; }
+.label { @apply text-[11px] uppercase tracking-[0.18em] text-white/50 mb-1 block; }
+
+/* Premium play button: sweeping highlight, transform/opacity only. */
+.play { position: relative; overflow: hidden; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.play::before { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); animation: sweep 3.2s ease-in-out infinite; }
+@keyframes sweep { 0% { left: -60% } 55%,100% { left: 130% } }
+
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #3a0f11; } ::-webkit-scrollbar-thumb:hover { background: #E62429; }
+
+/* Dashboard motion: transform/opacity only (GPU composited, near-zero CPU). */
+.spin-slow { animation: spin 48s linear infinite; transform-origin: 50% 50%; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.scan::after { content: ""; position: absolute; top: 0; bottom: 0; left: -30%; width: 30%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(230,36,41,.10), transparent); animation: scan 7s ease-in-out infinite; }
+@keyframes scan { 0% { transform: translateX(0) } 60%, 100% { transform: translateX(520%) } }
+.glow-ring { animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 0%,100% { opacity: .25; transform: scale(1) } 50% { opacity: .75; transform: scale(1.06) } }
+.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw var(--t) ease-out var(--d) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.no-anim .draw { stroke-dashoffset: 0; }

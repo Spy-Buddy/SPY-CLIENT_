@@ -1,0 +1,43 @@
+[package]
+name = "spy-client"
+version = "0.1.0"
+description = "SPY CLIENT - Minecraft PvP launcher"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "spy_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+doctest = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+dirs = "5"
+sysinfo = { version = "0.32", default-features = false, features = ["system"] }
+thiserror = "1"
+sha1 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "time"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
